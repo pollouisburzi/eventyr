@@ -1,0 +1,5 @@
+var e=e=>e.replace(/&/g,`&amp;`).replace(/</g,`&lt;`).replace(/>/g,`&gt;`),t=t=>e(t).replace(/\*\*(.+?)\*\*/g,`<strong>$1</strong>`).replace(/\*(.+?)\*/g,`<em>$1</em>`);function n(e){let n=[];for(let t of e.split(/\n\n+/)){let e=n[n.length-1];e!==void 0&&t.startsWith(`- `)&&e.split(`
+`).every(e=>e.startsWith(`- `))?n[n.length-1]=e+`
+`+t:n.push(t)}return n.map(e=>{let n=e.split(`
+`),r=/^(#{2,6}) (.*)$/.exec(e);if(r&&!e.includes(`
+`)){let e=Math.min(6,r[1].length+1);return`<h${e}>${t(r[2])}</h${e}>`}if(n.every(e=>e.startsWith(`|`))){let[e,...r]=n.filter(e=>!/^\|\s*-/.test(e)).map(e=>e.replace(/^\||\|$/g,``).split(`|`).map(e=>e.trim()));return`<table><thead><tr>${e.map(e=>`<th>${t(e)}</th>`).join(``)}</tr></thead><tbody>${r.map(e=>`<tr>${e.map(e=>`<td>${t(e)}</td>`).join(``)}</tr>`).join(``)}</tbody></table>`}if(n.some(e=>e.startsWith(`- `))){let e=n.filter(e=>!e.startsWith(`- `)).map(t).join(` `),r=n.filter(e=>e.startsWith(`- `)).map(e=>`<li>${t(e.slice(2))}</li>`).join(``);return`${e?`<p>${e}</p>`:``}<ul>${r}</ul>`}return`<p>${n.map(t).reduce((e,t,r)=>r===0?t:e+(n[r].startsWith(`**`)?`<br>`:` `)+t,``)}</p>`}).join(``)}export{n as t};
